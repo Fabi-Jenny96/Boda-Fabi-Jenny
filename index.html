@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fabi & Jenny - Información de la boda</title>
+  <style>
+    :root{
+      --bg:#f6efe6;
+      --ink:#2b1b18;
+      --muted:#6d5a55;
+      --accent:#7a1f2b; /* granate */
+      --card:#fffaf3;
+      --line:rgba(122,31,43,.22);
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius:18px;
+      --max: 1040px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 800px at 50% -200px, rgba(122,31,43,.08), transparent 60%), var(--bg);
+      color:var(--ink);
+      font-family: var(--serif);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding: 0 18px;}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(8px);
+      background: rgba(246,239,230,.75);
+      border-bottom: 1px solid rgba(43,27,24,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:baseline; gap:10px;
+      font-family: var(--serif);
+    }
+    .brand strong{letter-spacing:.4px}
+    .brand span{color:var(--muted); font-family: var(--mono); font-size:12px}
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .navlinks a{
+      text-decoration:none; font-family: var(--sans);
+      color:var(--muted); font-size:13px;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{border-color: rgba(122,31,43,.25); color:var(--ink)}
+    .lang{
+      display:flex; gap:8px; align-items:center;
+      font-family: var(--sans);
+    }
+    .pill{
+      border:1px solid rgba(122,31,43,.28);
+      background: rgba(255,255,255,.35);
+      padding:8px 10px; border-radius:999px;
+      cursor:pointer; user-select:none;
+      font-size:13px;
+    }
+    .pill[aria-pressed="true"]{
+      background: rgba(122,31,43,.10);
+      color:var(--accent);
+      border-color: rgba(122,31,43,.55);
+      font-weight:700;
+    }
+
+    section{padding: 54px 0;}
+    .hero{
+      padding: 36px 0 26px;
+      text-align:center;
+    }
+    .heroGrid{
+      display:grid; grid-template-columns: 1.1fr .9fr;
+      gap:24px; align-items:center;
+    }
+    @media (max-width: 860px){
+      .heroGrid{grid-template-columns: 1fr; }
+    }
+    .heroCard{
+      background: linear-gradient(180deg, rgba(255,255,255,.50), rgba(255,255,255,.22));
+      border:1px solid rgba(43,27,24,.10);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+    .kicker{
+      font-family: var(--sans);
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+    .title{
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: clamp(34px, 4vw, 54px);
+      letter-spacing:.6px;
+    }
+    .sub{
+      color:var(--muted);
+      font-family: var(--sans);
+      margin: 0 0 18px;
+      font-size: 15px;
+    }
+    .names{
+      font-family: var(--serif);
+      font-style: italic;
+      letter-spacing:.5px;
+      font-size: 22px;
+      margin-top: 10px;
+    }
+    .dateBlock{
+      display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+      margin-top: 14px;
+      font-family: var(--mono);
+      color: var(--ink);
+    }
+    .dateChip{
+      border:1px solid rgba(43,27,24,.12);
+      background: rgba(255,255,255,.35);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .countdown{
+      margin-top: 18px;
+      display:grid; grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:10px;
+    }
+    @media (max-width: 540px){
+      .countdown{grid-template-columns: repeat(2, minmax(0,1fr));}
+    }
+    .timeBox{
+      background: rgba(255,255,255,.35);
+      border:1px solid rgba(43,27,24,.12);
+      border-radius: 16px;
+      padding: 14px 10px;
+    }
+    .timeVal{
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height:1.1;
+    }
+    .timeLab{
+      font-family: var(--sans);
+      color:var(--muted);
+      font-size:12px;
+      margin-top:6px;
+    }
+
+    .illu{
+      display:flex; justify-content:center;
+      padding: 8px;
+    }
+    .illu img{
+      width: min(420px, 100%);
+      border-radius: var(--radius);
+      border: 1px solid rgba(43,27,24,.10);
+      background: rgba(255,255,255,.25);
+    }
+
+    h2{
+      font-size: 26px;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .lead{
+      font-family: var(--sans);
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 70ch;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px){
+      .cards{grid-template-columns: 1fr;}
+    }
+    .card{
+      background: rgba(255,255,255,.40);
+      border:1px solid rgba(43,27,24,.10);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.04);
+    }
+    .card h3{
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--ink);
+      font-family: var(--serif);
+      letter-spacing:.2px;
+    }
+    .meta{
+      font-family: var(--sans);
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 14px;
+      white-space: pre-line;
+    }
+    .btnRow{display:flex; gap:10px; flex-wrap:wrap;}
+    .btn{
+      appearance:none;
+      border:1px solid rgba(122,31,43,.30);
+      background: rgba(255,255,255,.35);
+      color: var(--accent);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 14px;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{background: rgba(122,31,43,.08)}
+    .btn.secondary{
+      border-color: rgba(43,27,24,.16);
+      color: var(--ink);
+    }
+
+    .mapWrap{
+      margin-top: 16px;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid rgba(43,27,24,.10);
+      background: rgba(255,255,255,.25);
+    }
+    .mapWrap iframe{
+      width:100%;
+      height: 360px;
+      border:0;
+      display:block;
+    }
+    @media (max-width: 600px){
+      .mapWrap iframe{height: 300px;}
+    }
+
+    .accordion{
+      display:grid; gap:12px;
+      margin-top: 16px;
+    }
+    details{
+      background: rgba(255,255,255,.38);
+      border: 1px solid rgba(43,27,24,.10);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      font-family: var(--sans);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 15px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    summary::-webkit-details-marker{display:none}
+    .sumHint{
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+    details[open] summary .sumHint{color: var(--accent)}
+    .detailsBody{
+      margin-top: 10px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px){
+      .grid2{grid-template-columns: 1fr;}
+    }
+
+    form{margin-top: 14px;}
+    .fieldRow{display:grid; grid-template-columns: 1fr 1fr; gap: 12px;}
+    @media (max-width: 720px){
+      .fieldRow{grid-template-columns: 1fr;}
+    }
+    label{
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+      display:block;
+      margin: 0 0 6px;
+    }
+    input, select, textarea{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid rgba(43,27,24,.14);
+      background: rgba(255,255,255,.35);
+      padding: 12px 12px;
+      font-size: 14px;
+      font-family: var(--sans);
+      color: var(--ink);
+      outline:none;
+    }
+    textarea{min-height: 110px; resize: vertical;}
+    input:focus, select:focus, textarea:focus{border-color: rgba(122,31,43,.55)}
+    .formHelp{
+      font-family: var(--sans);
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+    .submitRow{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top: 14px;
+      align-items:center;
+    }
+
+    .faq{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    @media (max-width: 900px){
+      .faq{grid-template-columns: 1fr;}
+    }
+
+    footer{
+      padding: 34px 0 60px;
+      color: var(--muted);
+      border-top: 1px solid rgba(43,27,24,.10);
+      background: rgba(255,255,255,.10);
+      margin-top: 36px;
+    }
+    .footGrid{
+      display:flex; justify-content:space-between; gap: 14px; flex-wrap:wrap;
+      font-family: var(--sans);
+    }
+    .small{font-size:12.5px}
+    .floatTop{
+      position: fixed;
+      right: 14px; bottom: 14px;
+      z-index: 20;
+      opacity: .0;
+      pointer-events:none;
+      transition: opacity .2s ease;
+    }
+    .floatTop.show{opacity:1; pointer-events:auto;}
+    .toast{
+      position: fixed; left: 50%; top: 18px;
+      transform: translateX(-50%);
+      background: rgba(43,27,24,.92);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 50;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(6px);
+    }
+    .hiddenNote{
+      font-family: var(--sans);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <strong>Fabi & Jenny</strong>
+        <span id="brandMeta">Información de boda · León</span>
+      </div>
+      <nav class="navlinks" aria-label="Secciones">
+        <a href="#boda" data-i18n="nav.boda">Nuestra boda</a>
+        <a href="#alojamiento" data-i18n="nav.alojamiento">Alojamiento</a>
+        <a href="#itinerario" data-i18n="nav.itinerario">Itinerario</a>
+        <a href="#rsvp" data-i18n="nav.rsvp">RSVP</a>
+        <a href="#faq" data-i18n="nav.faq">FAQs</a>
+      </nav>
+      <div class="lang" aria-label="Idioma">
+        <button class="pill" type="button" id="lang-es" aria-pressed="true">ES</button>
+        <button class="pill" type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="heroGrid">
+          <div class="heroCard">
+            <div class="kicker" data-i18n="hero.kicker">INFORMACIÓN</div>
+            <h1 class="title" data-i18n="hero.title">¡Nos casamos!</h1>
+            <p class="sub" data-i18n="hero.sub">11 de septiembre · León · (Iglesia San Marcelo y Finca La Realeza)</p>
+            <div class="names">Fabi & Jenny</div>
+
+            <div class="dateBlock" aria-label="Fecha y lugar">
+              <div class="dateChip"><span data-i18n="hero.date">11 Septiembre 2027</span></div>
+              <div class="dateChip"><span data-i18n="hero.city">León</span></div>
+            </div>
+
+            <div class="countdown" aria-label="Cuenta regresiva" style="margin-top:22px;">
+              <div class="timeBox">
+                <div class="timeVal" id="cd-days">--</div>
+                <div class="timeLab" data-i18n="cd.days">días</div>
+              </div>
+              <div class="timeBox">
+                <div class="timeVal" id="cd-hours">--</div>
+                <div class="timeLab" data-i18n="cd.hours">horas</div>
+              </div>
+              <div class="timeBox">
+                <div class="timeVal" id="cd-mins">--</div>
+                <div class="timeLab" data-i18n="cd.mins">minutos</div>
+              </div>
+              <div class="timeBox">
+                <div class="timeVal" id="cd-secs">--</div>
+                <div class="timeLab" data-i18n="cd.secs">segundos</div>
+              </div>
+            </div>
+
+            <p class="lead" style="margin-top:16px;" data-i18n="hero.lead">
+              Un día especial, en modo sencillo, minimalista y clásico. Aquí tienes todo lo importante.
+            </p>
+
+            <div class="btnRow" style="justify-content:center; margin-top: 14px;">
+              <a class="btn" href="#boda" data-i18n="hero.cta.main">Ver ubicación y cómo llegar</a>
+              <a class="btn secondary" href="#rsvp" data-i18n="hero.cta.rsvp">Confirmar asistencia</a>
+            </div>
+            <div class="formHelp" data-i18n="hero.help">Consejo: pincha en “Nuestra boda / Itinerario / Alojamiento” para leer los detalles.</div>
+          </div>
+
+          <div class="illu" aria-hidden="false">
+            <img src="save-the-date.jpg" alt="Ilustración de ¡Nos casamos! (referencia del Save the Date)" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boda">
+      <div class="wrap">
+        <h2 data-i18n="sec.boda.title">Ceremonia y celebración</h2>
+        <p class="lead" data-i18n="sec.boda.lead">Dos puntos. Una misma historia. Pulsa “Cómo llegar” para abrir el mapa.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h3 data-i18n="place.church">Iglesia San Marcelo</h3>
+            <p class="meta">
+              C. Legión VII, 2, 24003 León
+            </p>
+            <div class="btnRow">
+              <a class="btn" id="btnMapChurch" target="_blank" rel="noopener noreferrer" href="#" data-i18n="place.howto">Cómo llegar</a>
+              <button class="btn secondary" type="button" onclick="scrollToElement('map')" data-i18n="place.map">Ver en mapa</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="place.finca">Finca La Realeza</h3>
+            <p class="meta">
+              Camino de Carbajal a, Avenida de Caboalles, 24121 Azadinos, León
+            </p>
+            <div class="btnRow">
+              <a class="btn" id="btnMapFinca" target="_blank" rel="noopener noreferrer" href="#" data-i18n="place.howto">Cómo llegar</a>
+              <button class="btn secondary" type="button" onclick="scrollToElement('map')" data-i18n="place.map">Ver en mapa</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="mapWrap" id="map" style="margin-top:16px;">
+          <iframe
+            title="Mapa con la iglesia y la finca"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src=""
+          ></iframe>
+        </div>
+
+        <div class="hiddenNote" style="margin-top:10px;">
+          Nota: el mapa se carga desde Google Maps (puede requerir conexión).
+        </div>
+      </div>
+    </section>
+
+    <section id="itinerario">
+      <div class="wrap">
+        <h2 data-i18n="sec.itin.title">Itinerario (sin horarios)</h2>
+        <p class="lead" data-i18n="sec.itin.lead">Queremos que fluyas y disfrutes. Aquí van los momentos clave, con una guía de qué esperar.</p>
+
+        <div class="accordion">
+          <details open>
+            <summary>
+              <span data-i18n="it.step1">Ceremonia</span>
+              <span class="sumHint" data-i18n="it.hint">01</span>
+            </summary>
+            <div class="detailsBody" data-i18n="it.step1.body">
+              Recomendación: llega con unos minutos de margen para saludar con calma. Vestido largo: formal y elegante.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span data-i18n="it.step2">Cóctel</span>
+              <span class="sumHint">02</span>
+            </summary>
+            <div class="detailsBody" data-i18n="it.step2.body">
+              Un tiempo para refrescarte, saludar y disfrutar de las primeras conversaciones.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span data-i18n="it.step3">Banquete</span>
+              <span class="sumHint">03</span>
+            </summary>
+            <div class="detailsBody" data-i18n="it.step3.body">
+              Momento para brindar y acompañarnos durante la comida. Si tienes alguna necesidad especial, indícalo en el RSVP.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span data-i18n="it.step4">Baile</span>
+              <span class="sumHint">04</span>
+            </summary>
+            <div class="detailsBody" data-i18n="it.step4.body">
+              La pista se enciende cuando la energía ya está. Si quieres proponer canción, tienes un espacio en el formulario.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="alojamiento">
+      <div class="wrap">
+        <h2 data-i18n="sec.aloj.title">Alojamiento (precios exclusivos)</h2>
+        <p class="lead" data-i18n="sec.aloj.lead">Hemos gestionado condiciones para invitados. Reserva con el código indicado.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h3 data-i18n="hotel.h1">Hotel Occidental León Alfonso V</h3>
+            <p class="meta">
+              Código: <span style="font-family:var(--mono); color: var(--accent); font-weight:700;">NVITADOSBODA27</span>
+              <br/>
+              (Precio exclusivo para invitados según disponibilidad)
+            </p>
+            <div class="btnRow">
+              <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Occidental+Leon+Alfonso+V%2C+Leon" target="_blank" rel="noopener noreferrer" data-i18n="hotel.how">Ver en mapa</a>
+              <button class="btn" type="button" onclick="copyCode('NVITADOSBODA27')" data-i18n="hotel.copy">Copiar código</button>
+            </div>
+            <div class="formHelp" data-i18n="hotel.note">
+              Si quieres, también puedes llamar y decir “invitado/a a la boda de Fabi y Jenny”.
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="hotel.h2">Hotel Zentral León</h3>
+            <p class="meta">
+              <span data-i18n="hotel.h2.sub">Precio exclusivo para invitados (según disponibilidad).</span>
+              <br/>
+              <span data-i18n="hotel.h2.todo">Reserva y menciona que eres invitado/a a la boda de Fabi y Jenny.</span>
+            </p>
+            <div class="btnRow">
+              <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Hotel+Zentral+Le%C3%B3n%2C+Le%C3%B3n" target="_blank" rel="noopener noreferrer" data-i18n="hotel.how">Ver en mapa</a>
+              <a class="btn" href="mailto:tuemail@gmail.com" data-i18n="hotel.ask" onclick="return true;">Pedir info</a>
+            </div>
+            <div class="formHelp" data-i18n="hotel.note2">Puedes sustituir el correo por el vuestro cuando lo tengáis.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <div class="wrap">
+        <h2 data-i18n="sec.rsvp.title">Confirmación de asistencia (RSVP)</h2>
+        <p class="lead" data-i18n="sec.rsvp.lead">Rellena este formulario para que podamos organizarlo todo con cariño.</p>
+
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-top:0;" data-i18n="rsvp.form.title">Tus datos</h3>
+            <form id="rsvpForm">
+              <div class="fieldRow">
+                <div>
+                  <label for="name" data-i18n="rsvp.name">Nombre</label>
+                  <input id="name" name="name" type="text" required placeholder="Fabi / Jenny / ...">
+                </div>
+                <div>
+                  <label for="guests" data-i18n="rsvp.guests">¿Cuántas personas?</label>
+                  <select id="guests" name="guests" required>
+                    <option value="" selected disabled>Selecciona</option>
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                    <option>5</option><option>6</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="fieldRow" style="margin-top:12px;">
+                <div>
+                  <label for="allergies" data-i18n="rsvp.allergies">Alergias o necesidades</label>
+                  <input id="allergies" name="allergies" type="text" placeholder="Opcional">
+                </div>
+                <div>
+                  <label for="diet" data-i18n="rsvp.diet">Restricciones (si aplica)</label>
+                  <input id="diet" name="diet" type="text" placeholder="Opcional">
+                </div>
+              </div>
+
+              <div style="margin-top:12px;">
+                <label for="song" data-i18n="rsvp.song">Canción que te gustaría que sonara (opcional)</label>
+                <input id="song" name="song" type="text" placeholder="Ej. canción / artista">
+              </div>
+
+              <div style="margin-top:12px;">
+                <label for="email" data-i18n="rsvp.email">Email (para confirmar la recepción)</label>
+                <input id="email" name="email" type="email" required placeholder="tucorreo@email.com">
+              </div>
+
+              <div style="margin-top:12px;">
+                <label for="bus" data-i18n="rsvp.bus.label">¿Necesitas autobús?</label>
+                <select id="bus" name="bus" required>
+                  <option value="" selected disabled>Selecciona</option>
+                  <option value="yes" data-i18n="rsvp.bus.yes">Sí, por favor</option>
+                  <option value="no" data-i18n="rsvp.bus.no">No</option>
+                </select>
+                <div class="formHelp" data-i18n="rsvp.bus.help">Recibiremos la info del autobús y el punto de recogida más adelante.</div>
+              </div>
+
+              <div class="submitRow">
+                <button class="btn" type="submit" data-i18n="rsvp.submit">Enviar</button>
+                <a class="btn secondary" href="#faq" data-i18n="rsvp.helpLink">Leer FAQs</a>
+              </div>
+              <div class="formHelp" data-i18n="rsvp.note">
+                Esta demo muestra una confirmación en pantalla. Para que os llegue el RSVP, después lo conectamos con Formspree/Google Forms.
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;" data-i18n="rsvp.details.title">Dress code & recordatorios</h3>
+            <div class="detailsBody" style="margin-top:10px;">
+              <ul style="margin:0; padding-left: 18px;">
+                <li data-i18n="rsvp.details.dress">Dress code: <b>Vestido largo</b> (clásico y elegante).</li>
+                <li data-i18n="rsvp.details.arrive">Recomendación: llega con tiempo para empezar sin prisa.</li>
+                <li data-i18n="rsvp.details.transport">Si necesitas autobús, indícalo en el RSVP.</li>
+                <li data-i18n="rsvp.details.agency">Si tienes dudas, escríbenos en el apartado de contacto.</li>
+              </ul>
+            </div>
+
+            <div class="mapWrap" style="margin-top:16px;">
+              <iframe
+                title="Mapa para ajustar la vista"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src=""
+              ></iframe>
+            </div>
+
+            <div class="formHelp" data-i18n="rsvp.mapHelp">Tip: abre el mapa en una pestaña para ver rutas más exactas.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2 data-i18n="sec.faq.title">Preguntas frecuentes</h2>
+        <p class="lead" data-i18n="sec.faq.lead">Respuestas claras para que solo pienses en disfrutar.</p>
+
+        <div class="faq">
+          <details>
+            <summary>
+              <span data-i18n="faq.q1">¿Cuál es el dress code?</span>
+              <span class="sumHint">A</span>
+            </summary>
+            <div class="detailsBody" data-i18n="faq.a1">Vestido largo. Estilo clásico y elegante.</div>
+          </details>
+
+          <details>
+            <summary>
+              <span data-i18n="faq.q2">¿Hay autobús para invitados?</span>
+              <span class="sumHint">B</span>
+            </summary>
+            <div class="detailsBody" data-i18n="faq.a2">Sí, si lo necesitas. Indícalo en el RSVP y te compartiremos punto y detalles más adelante.</div>
+          </details>
+
+          <details>
+            <summary>
+              <span data-i18n="faq.q3">¿Necesito llevar algo especial?</span>
+              <span class="sumHint">C</span>
+            </summary>
+            <div class="detailsBody" data-i18n="faq.a3">Solo venir con ganas de celebrar. Para cualquier necesidad especial, indícalo en el formulario.</div>
+          </details>
+
+          <details>
+            <summary>
+              <span data-i18n="faq.q4">¿Puedo traer niños?</span>
+              <span class="sumHint">D</span>
+            </summary>
+            <div class="detailsBody" data-i18n="faq.a4">Si vienen, inclúyelo en el RSVP para que podamos organizar el mejor plan para todos.</div>
+          </details>
+
+          <details>
+            <summary>
+              <span data-i18n="faq.q5">Regalos?</span>
+              <span class="sumHint">E</span>
+            </summary>
+            <div class="detailsBody" data-i18n="faq.a5">Gracias por preguntar. No incluiremos lista de regalos: vuestra compañía es lo más importante.</div>
+          </details>
+
+          <details>
+            <summary>
+              <span data-i18n="faq.q6">¿Hasta cuándo hay que confirmar?</span>
+              <span class="sumHint">F</span>
+            </summary>
+            <div class="detailsBody" data-i18n="faq.a6">Tan pronto como os sea posible. Así podemos confirmar con tiempo.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footGrid">
+      <div>
+        <div style="font-style:italic; color: var(--ink); font-size: 15px;">Fabi & Jenny · 2027</div>
+        <div class="small">Información creada para compartir lo importante. (Personalizable)</div>
+      </div>
+      <div class="small">
+        <div data-i18n="foot.contactTitle">Contacto</div>
+        <div><a href="mailto:tuemail@gmail.com">tuemail@gmail.com</a></div>
+        <div><span data-i18n="foot.note">Si algo no aparece o necesitas ayuda, escríbenos.</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floatTop" id="toTop">
+    <button class="btn" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+  </div>
+
+<script>
+  // ---------- Translation ----------
+  const dictionary = {
+    es: {
+      "brandMeta":"Información de boda · León",
+      "hero.kicker":"INFORMACIÓN",
+      "hero.title":"¡Nos casamos!",
+      "hero.sub":"11 de septiembre · León · (Iglesia San Marcelo y Finca La Realeza)",
+      "hero.date":"11 Septiembre 2027",
+      "hero.city":"León",
+      "hero.lead":"Un día especial, en modo sencillo, minimalista y clásico. Aquí tienes todo lo importante.",
+      "hero.cta.main":"Ver ubicación y cómo llegar",
+      "hero.cta.rsvp":"Confirmar asistencia",
+      "hero.help":"Consejo: pincha en “Nuestra boda / Itinerario / Alojamiento” para leer los detalles.",
+      "nav.boda":"Nuestra boda",
+      "nav.alojamiento":"Alojamiento",
+      "nav.itinerario":"Itinerario",
+      "nav.rsvp":"RSVP",
+      "nav.faq":"FAQs",
+      "sec.boda.title":"Ceremonia y celebración",
+      "sec.boda.lead":"Dos puntos. Una misma historia. Pulsa “Cómo llegar” para abrir el mapa.",
+      "place.church":"Iglesia San Marcelo",
+      "place.finca":"Finca La Realeza",
+      "place.howto":"Cómo llegar",
+      "place.map":"Ver en mapa",
+      "sec.itin.title":"Itinerario (sin horarios)",
+      "sec.itin.lead":"Queremos que fluyas y disfrutes. Aquí van los momentos clave, con una guía de qué esperar.",
+      "it.step1":"Ceremonia",
+      "it.hint":"01",
+      "it.step1.body":"Recomendación: llega con unos minutos de margen para saludar con calma. Vestido largo: formal y elegante.",
+      "it.step2":"Cóctel",
+      "it.step2.body":"Un tiempo para refrescarte, saludar y disfrutar de las primeras conversaciones.",
+      "it.step3":"Banquete",
+      "it.step3.body":"Momento para brindar y acompañarnos durante la comida. Si tienes alguna necesidad especial, indícalo en el RSVP.",
+      "it.step4":"Baile",
+      "it.step4.body":"La pista se enciende cuando la energía ya está. Si quieres proponer canción, tienes un espacio en el formulario.",
+      "sec.aloj.title":"Alojamiento (precios exclusivos)",
+      "sec.aloj.lead":"Hemos gestionado condiciones para invitados. Reserva con el código indicado.",
+      "hotel.h1":"Hotel Occidental León Alfonso V",
+      "hotel.h2":"Hotel Zentral León",
+      "hotel.h2.sub":"Precio exclusivo para invitados (según disponibilidad).",
+      "hotel.h2.todo":"Reserva y menciona que eres invitado/a a la boda de Fabi y Jenny.",
+      "hotel.how":"Ver en mapa",
+      "hotel.copy":"Copiar código",
+      "hotel.note":"Si quieres, también puedes llamar y decir “invitado/a a la boda de Fabi y Jenny”.",
+      "hotel.note2":"Puedes sustituir el correo por el vuestro cuando lo tengáis.",
+      "hotel.ask":"Pedir info",
+      "sec.rsvp.title":"Confirmación de asistencia (RSVP)",
+      "sec.rsvp.lead":"Rellena este formulario para que podamos organizarlo todo con cariño.",
+      "rsvp.form.title":"Tus datos",
+      "rsvp.name":"Nombre",
+      "rsvp.guests":"¿Cuántas personas?",
+      "rsvp.allergies":"Alergias o necesidades",
+      "rsvp.diet":"Restricciones (si aplica)",
+      "rsvp.song":"Canción que te gustaría que sonara (opcional)",
+      "rsvp.email":"Email (para confirmar la recepción)",
+      "rsvp.bus.label":"¿Necesitas autobús?",
+      "rsvp.bus.yes":"Sí, por favor",
+      "rsvp.bus.no":"No",
+      "rsvp.bus.help":"Recibiremos la info del autobús y el punto de recogida más adelante.",
+      "rsvp.submit":"Enviar",
+      "rsvp.helpLink":"Leer FAQs",
+      "rsvp.note":"Esta demo muestra una confirmación en pantalla. Para que os llegue el RSVP, después lo conectamos con Formspree/Google Forms.",
+      "rsvp.details.title":"Dress code & recordatorios",
+      "rsvp.details.dress":"Dress code: <b>Vestido largo</b> (clásico y elegante).",
+      "rsvp.details.arrive":"Recomendación: llega con tiempo para empezar sin prisa.",
+      "rsvp.details.transport":"Si necesitas autobús, indícalo en el RSVP.",
+      "rsvp.details.agency":"Si tienes dudas, escríbenos en el apartado de contacto.",
+      "rsvp.mapHelp":"Tip: abre el mapa en una pestaña para ver rutas más exactas.",
+      "sec.faq.title":"Preguntas frecuentes",
+      "sec.faq.lead":"Respuestas claras para que solo pienses en disfrutar.",
+      "faq.q1":"¿Cuál es el dress code?",
+      "faq.a1":"Vestido largo. Estilo clásico y elegante.",
+      "faq.q2":"¿Hay autobús para invitados?",
+      "faq.a2":"Sí, si lo necesitas. Indícalo en el RSVP y te compartiremos punto y detalles más adelante.",
+      "faq.q3":"¿Necesito llevar algo especial?",
+      "faq.a3":"Solo venir con ganas de celebrar. Para cualquier necesidad especial, indícalo en el formulario.",
+      "faq.q4":"¿Puedo traer niños?",
+      "faq.a4":"Si vienen, inclúyelo en el RSVP para que podamos organizar el mejor plan para todos.",
+      "faq.q5":"Regalos?",
+      "faq.a5":"Gracias por preguntar. No incluiremos lista de regalos: vuestra compañía es lo más importante.",
+      "faq.q6":"¿Hasta cuándo hay que confirmar?",
+      "faq.a6":"Tan pronto como os sea posible. Así podemos confirmar con tiempo.",
+      "cd.days":"días","cd.hours":"horas","cd.mins":"minutos","cd.secs":"segundos",
+      "foot.contactTitle":"Contacto",
+      "foot.note":"Si algo no aparece o necesitas ayuda, escríbenos."
+    },
+    en: {
+      "brandMeta":"Wedding info · León",
+      "hero.kicker":"INFORMATION",
+      "hero.title":"We’re getting married!",
+      "hero.sub":"11 September · León · (San Marcelo Church & La Realeza Estate)",
+      "hero.date":"11 September 2027",
+      "hero.city":"León",
+      "hero.lead":"A special day in a simple, minimalist, classic way. Here’s everything you need.",
+      "hero.cta.main":"View location & directions",
+      "hero.cta.rsvp":"RSVP",
+      "hero.help":"Tip: click “Our wedding / Itinerary / Accommodation” to read the details.",
+      "nav.boda":"Our wedding",
+      "nav.alojamiento":"Accommodation",
+      "nav.itinerario":"Itinerary",
+      "nav.rsvp":"RSVP",
+      "nav.faq":"FAQs",
+      "sec.boda.title":"Ceremony & celebration",
+      "sec.boda.lead":"Two places. One story. Tap “How to get there” to open the map.",
+      "place.church":"San Marcelo Church",
+      "place.finca":"La Realeza Estate",
+      "place.howto":"How to get there",
+      "place.map":"View on map",
+      "sec.itin.title":"Itinerary (no exact times)",
+      "sec.itin.lead":"We want it to flow naturally. Key moments below, with a quick guide on what to expect.",
+      "it.step1":"Ceremony",
+      "it.hint":"01",
+      "it.step1.body":"Recommendation: arrive a few minutes early to greet calmly. Dress code: formal and elegant (long dress).",
+      "it.step2":"Cocktail",
+      "it.step2.body":"A relaxed moment to freshen up, say hello, and enjoy the first conversations.",
+      "it.step3":"Banquet",
+      "it.step3.body":"A time to toast and celebrate together during the meal. If you have special needs, let us know in the RSVP.",
+      "it.step4":"Dancing",
+      "it.step4.body":"The dance floor comes alive when the vibe is right. If you want to request a song, there’s a field in the form.",
+      "sec.aloj.title":"Accommodation (exclusive rates)",
+      "sec.aloj.lead":"We arranged special conditions for guests. Book using the code below.",
+      "hotel.h1":"Hotel Occidental León Alfonso V",
+      "hotel.h2":"Hotel Zentral León",
+      "hotel.h2.sub":"Exclusive guest price (subject to availability).",
+      "hotel.h2.todo":"Book and mention you’re attending Fabi & Jenny’s wedding.",
+      "hotel.how":"View on map",
+      "hotel.copy":"Copy code",
+      "hotel.note":"If you prefer, call and say: “guest at Fabi & Jenny’s wedding”.",
+      "hotel.note2":"You can replace the email later when you have it.",
+      "hotel.ask":"Request info",
+      "sec.rsvp.title":"RSVP (confirmation)",
+      "sec.rsvp.lead":"Fill in this form so we can plan everything with care.",
+      "rsvp.form.title":"Your details",
+      "rsvp.name":"Name",
+      "rsvp.guests":"How many people?",
+      "rsvp.allergies":"Allergies or needs",
+      "rsvp.diet":"Dietary restrictions (if any)",
+      "rsvp.song":"Song request (optional)",
+      "rsvp.email":"Email (to confirm receipt)",
+      "rsvp.bus.label":"Do you need a bus?",
+      "rsvp.bus.yes":"Yes, please",
+      "rsvp.bus.no":"No",
+      "rsvp.bus.help":"We’ll share bus pickup info and the meeting point later.",
+      "rsvp.submit":"Send",
+      "rsvp.helpLink":"Read FAQs",
+      "rsvp.note":"This demo only shows an on-screen confirmation. Later we can connect it to a form provider so you receive responses.",
+      "rsvp.details.title":"Dress code & reminders",
+      "rsvp.details.dress":"Dress code: <b>Long dress</b> (classic & elegant).",
+      "rsvp.details.arrive":"We recommend arriving on time so we can start smoothly.",
+      "rsvp.details.transport":"If you need the bus, indicate it in the RSVP.",
+      "rsvp.details.agency":"Questions? Check the contact section below.",
+      "rsvp.mapHelp":"Tip: open the map in a new tab for more accurate routes.",
+      "sec.faq.title":"Frequently asked questions",
+      "sec.faq.lead":"Clear answers so you can just enjoy the day.",
+      "faq.q1":"What’s the dress code?",
+      "faq.a1":"Long dress. Classic and elegant style.",
+      "faq.q2":"Is there a bus for guests?",
+      "faq.a2":"Yes, if you need it. Indicate it in the RSVP and we’ll share pickup details later.",
+      "faq.q3":"Do I need to bring anything special?",
+      "faq.a3":"Just bring your good vibes. For any needs, let us know in the form.",
+      "faq.q4":"Can I bring children?",
+      "faq.a4":"If they’re coming, include it in the RSVP so we can plan for everyone.",
+      "faq.q5":"Gifts?",
+      "faq.a5":"Thank you for asking. We won’t include a gift registry—your presence is the most important thing.",
+      "faq.q6":"When do I need to confirm?",
+      "faq.a6":"As soon as you can. That way we can confirm ahead of time.",
+      "cd.days":"days","cd.hours":"hours","cd.mins":"minutes","cd.secs":"seconds",
+      "foot.contactTitle":"Contact",
+      "foot.note":"If something is missing or you need help, message us."
+    }
+  };
+
+  function setLang(lang){
+    document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+    const dict = dictionary[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      if(dict[key] !== undefined){
+        el.innerHTML = dict[key];
+      }
+    });
+    document.getElementById('lang-es').setAttribute('aria-pressed', lang==='es' ? 'true' : 'false');
+    document.getElementById('lang-en').setAttribute('aria-pressed', lang==='en' ? 'true' : 'false');
+  }
+
+  document.getElementById('lang-es').addEventListener('click', ()=>setLang('es'));
+  document.getElementById('lang-en').addEventListener('click', ()=>setLang('en'));
+
+  // ---------- Countdown ----------
+  const weddingDate = new Date('2027-09-11T12:00:00'); // reference time
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function updateCountdown(){
+    const now = new Date();
+    const diff = weddingDate - now;
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+    const minsEl = document.getElementById('cd-mins');
+    const secsEl = document.getElementById('cd-secs');
+
+    if(diff <= 0){
+      daysEl.textContent = '00';
+      hoursEl.textContent = '00';
+      minsEl.textContent = '00';
+      secsEl.textContent = '00';
+      return;
+    }
+    const totalSeconds = Math.floor(diff/1000);
+    const days = Math.floor(totalSeconds / (3600*24));
+    const hours = Math.floor((totalSeconds % (3600*24)) / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+    daysEl.textContent = String(days);
+    hoursEl.textContent = pad(hours);
+    minsEl.textContent = pad(mins);
+    secsEl.textContent = pad(secs);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ---------- Maps ----------
+  const church = 'C.Legión VII, 2, 24003 León';
+  const finca = 'Camino de Carbajal a, Avenida de Caboalles, 24121 Azadinos, León';
+
+  const qChurch = encodeURIComponent(church);
+  const qFinca = encodeURIComponent(finca);
+
+  document.getElementById('btnMapChurch').href =
+    'https://www.google.com/maps/search/?api=1&query=' + qChurch;
+
+  document.getElementById('btnMapFinca').href =
+    'https://www.google.com/maps/search/?api=1&query=' + qFinca;
+
+  // Embed map (approx center at church)
+  const iframe1 = document.querySelector('#map iframe');
+  iframe1.src = 'https://www.google.com/maps?q=' + qChurch + '&output=embed&z=12';
+
+  // ---------- RSVP demo form ----------
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2200);
+  }
+
+  document.getElementById('rsvpForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const guests = document.getElementById('guests').value;
+    const bus = document.getElementById('bus').value;
+    const email = document.getElementById('email').value.trim();
+
+    if(!name || !guests || !bus || !email){
+      showToast('Por favor completa los campos requeridos.');
+      return;
+    }
+    showToast('¡Gracias! Hemos recibido tu RSVP (demo).');
+    e.target.reset();
+  });
+
+  // ---------- Helpers ----------
+  function copyCode(code){
+    navigator.clipboard?.writeText(code).then(()=>{
+      showToast('Código copiado: ' + code);
+    }).catch(()=>{
+      showToast('No se pudo copiar. Selecciona el código manualmente.');
+    });
+  }
+  function openMail(addr){
+    window.location.href = 'mailto:' + addr;
+  }
+
+  function scrollToElement(id){
+    const el = document.getElementById('map');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // ---------- Floating top ----------
+  const toTop = document.getElementById('toTop');
+  const onScroll = ()=>{
+    if(window.scrollY > 600) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  };
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+</body>
+</html>
